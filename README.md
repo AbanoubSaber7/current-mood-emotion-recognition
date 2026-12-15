@@ -84,19 +84,20 @@ flutter run
 ### واجهة تحليل النص الاختيارية
 
 ثبّت Python، وافتح نافذة PowerShell ثانية في مجلد المشروع. أنشئ بيئة Python
-وثبّت الاعتمادات مرة واحدة على كل جهاز:
+في مسار قصير خارج مجلد المشروع لتجنب مشكلة طول المسار على Windows، ثم ثبّت
+الاعتمادات مرة واحدة على كل جهاز:
 
 ```powershell
 cd .\current_mood_api
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+py -m venv C:\mood-api-venv
+C:\mood-api-venv\Scripts\python.exe -m pip install --upgrade pip
+C:\mood-api-venv\Scripts\python.exe -m pip install -r .\requirements.txt
 ```
 
 لتشغيل الـ API في المرات التالية:
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000
+C:\mood-api-venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
 اترك نافذة الـ API مفتوحة، ثم شغّل Flutter في نافذة أخرى. على موبايل حقيقي،

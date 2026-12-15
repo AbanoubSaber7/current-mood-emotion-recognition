@@ -95,20 +95,21 @@ on the selected device.
 
 ## 5. Run the Optional Text Analysis API
 
-Open a second terminal and change to the API folder. Create a fresh virtual
-environment on each computer, then install the API dependencies:
+Open a second terminal and change to the API folder. On Windows, create the
+virtual environment in a short path outside the project (especially if the
+project is under OneDrive), then install the API dependencies:
 
 ```powershell
 cd current_mood_api
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+py -m venv C:\mood-api-venv
+C:\mood-api-venv\Scripts\python.exe -m pip install --upgrade pip
+C:\mood-api-venv\Scripts\python.exe -m pip install -r .\requirements.txt
 ```
 
 Start the API with:
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000
+C:\mood-api-venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
 The first API startup downloads the model
@@ -124,7 +125,7 @@ The phone and computer must be on the same Wi-Fi network.
 2. Start the API so that it accepts connections from the local network:
 
    ```powershell
-.\.venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000
+C:\mood-api-venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000
    ```
 
 3. In the Flutter project terminal, run the app with the computer's address:

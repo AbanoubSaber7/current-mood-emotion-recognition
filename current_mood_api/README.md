@@ -9,25 +9,25 @@ and is not a mental-health diagnostic tool.
 Open a terminal in this `current_mood_api` folder, then run:
 
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+py -m venv C:\mood-api-venv
+C:\mood-api-venv\Scripts\python.exe -m pip install --upgrade pip
+C:\mood-api-venv\Scripts\python.exe -m pip install -r .\requirements.txt
 ```
 
 Create a new virtual environment on each computer; environments are not
-portable between machines. Start the API with:
+portable between machines. Keeping it outside a long OneDrive project path
+avoids Windows path-length errors. Start the API with:
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000
+C:\mood-api-venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
 The first server start downloads the model from Hugging Face and may take a
 while. Wait for `Emotion model loaded successfully!` and the Uvicorn startup
 message.
 
-Keep this terminal running while testing the Flutter app. On Android, the app
-uses `http://192.168.1.3:8000` by default for the current development network.
-If the computer's IP changes, pass its new address when launching Flutter:
+Keep this terminal running while testing the Flutter app. On Android, pass the
+computer's current IPv4 address when launching Flutter:
 
 ```powershell
 flutter run --dart-define=TEXT_ANALYSIS_API_URL=http://<computer-ip>:8000
